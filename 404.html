@@ -1,62 +1,284 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found — SSTG TECH</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#060C1B">
-<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-<header class="site-header">
-  <div class="container header__inner">
-    <a class="brand" href="index.html">
-      <img class="brand__mark" src="assets/img/logo-mark.png" alt="" width="53" height="38">
-      <span class="brand__name">SSTG<span>TECH</span></span>
-    </a>
-    <div class="header__actions">
-      <a class="btn btn--ghost btn--sm" href="tel:+918220732684">Call Now</a>
-      <a class="btn btn--primary btn--sm" href="contact.html">Contact Us</a>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-  <section class="hero">
-    <div class="container hero__grid">
-      <div>
-        <p class="eyebrow">404</p>
-        <h1 class="display hero__title"><span class="line">Page not</span><span class="line accent">found.</span></h1>
-        <p class="hero__desc">The page you were looking for does not exist or has moved.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="index.html">Back to home</a>
-          <a class="btn btn--ghost" href="contact.html">Contact Us</a>
+<html lang="en-IN" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found | SSTG TECH</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f5f9ff" />
+    <!-- On the web this page is served for missing paths (e.g. /foo/bar), so resolve
+         relative URLs from the site root. Opened from disk, keep them relative to
+         this file so the page still gets its CSS and images without a server. -->
+    <script>
+      if (location.protocol !== 'file:') {
+        var base = document.createElement('base');
+        base.href = '/';
+        document.head.appendChild(base);
+      }
+    </script>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/font.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class="notfound">
+    <a href="#main" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html"
+          ><img src="assets/mark.svg" alt="" width="50" height="37" /><span>SSTG <b>TECH</b></span></a
+        >
+        <nav id="nav" aria-label="Main">
+          <a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About Us</a
+          ><a href="join-our-team.html">Join Our Team</a>
+        </nav>
+        <a href="contact.html" class="button primary small"
+          >Contact Us<svg
+            class="icon go"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
+        <button class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero">
+        <div class="wrap stage">
+          <div class="intro">
+            <p class="label">Error 404 · Page not found</p>
+            <h1>Page not <em>found.</em></h1>
+            <p class="lead">
+              The page you’re looking for doesn’t exist, may have moved, or the address could be mistyped.
+              Let’s get you back to the right place.
+            </p>
+            <div class="actions">
+              <a href="index.html" class="button primary"
+                >Back to Home<svg
+                  class="icon arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M5 12h14m-6-6 6 6-6 6" /></svg></a
+              ><a href="contact.html" class="button outline">Contact Us</a>
+            </div>
+          </div>
+          <div class="scene" aria-hidden="true">
+            <div class="halo"></div>
+            <svg class="routes" viewBox="0 0 1000 700" fill="none">
+              <defs>
+                <pattern id="mesh" width="108" height="64" patternUnits="userSpaceOnUse">
+                  <path d="M0 0 108 64M0 64 108 0" stroke="#6895ea" stroke-width=".65" opacity=".31" />
+                </pattern>
+                <g id="linework">
+                  <path
+                    d="M530 392 314 516H192L42 604M514 432 285 564H176L13 659M458 390 298 480H136L8 556M423 381 266 469H190M400 395 213 287H103L13 234M350 413 203 329H144"
+                  />
+                  <path
+                    d="M533 475 351 580V610L203 695M480 460 345 539H255L65 649M529 330 344 224H219L87 147"
+                  />
+                  <g fill="#89b4ff" stroke="#fff" stroke-width="2">
+                    <circle cx="192" cy="516" r="5" />
+                    <circle cx="190" cy="469" r="4.5" />
+                    <circle cx="255" cy="539" r="5" />
+                    <circle cx="144" cy="329" r="4.5" />
+                    <circle cx="219" cy="224" r="5" />
+                    <circle cx="351" cy="610" r="4" />
+                  </g>
+                </g>
+              </defs>
+              <rect width="1000" height="700" fill="url(#mesh)" />
+              <g stroke="#89b4ff" stroke-width="1.2">
+                <use href="#linework" />
+                <use href="#linework" transform="translate(1000 -43) scale(-1 1)" />
+              </g>
+              <path
+                class="signal"
+                d="M530 392 314 516H192L42 604M471 287 656 181H781L913 104M486 389 715 521H824L987 616"
+                stroke="#236fff"
+                stroke-linecap="round"
+                stroke-width="2"
+              />
+            </svg>
+            <div class="shadow"></div>
+            <div class="stack">
+              <div class="layer low">
+                <img src="assets/low.webp" alt="" width="1152" height="1152" fetchpriority="high" />
+              </div>
+              <div class="layer mid">
+                <img src="assets/mid.webp" alt="" width="1152" height="1152" fetchpriority="high" />
+              </div>
+              <div class="layer top">
+                <img src="assets/top.webp" alt="" width="1152" height="1152" fetchpriority="high" />
+              </div>
+            </div>
+            <div class="cube c1"></div>
+            <div class="cube c2"></div>
+            <div class="cube c3"></div>
+            <span class="glint one"></span><span class="glint two"></span><span class="glint three"></span>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section" aria-labelledby="popular-heading">
+        <div class="heading">
+          <div>
+            <p class="label">Try these</p>
+            <h2 id="popular-heading">Popular pages<span>.</span></h2>
+          </div>
+        </div>
+        <div class="cards">
+          <a class="service-card reveal" href="services.html">
+            <div class="cardtop">
+              <h3>Services</h3>
+              <span class="circle" aria-hidden="true"
+                ><svg
+                  class="icon go"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></span>
+            </div>
+            <p>Website development, Android apps and technical support for your business.</p>
+          </a>
+          <a class="service-card reveal" href="about.html">
+            <div class="cardtop">
+              <h3>About Us</h3>
+              <span class="circle" aria-hidden="true"
+                ><svg
+                  class="icon go"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></span>
+            </div>
+            <p>Meet the student-run team behind SSTG TECH in Coimbatore.</p>
+          </a>
+          <a class="service-card reveal" href="contact.html">
+            <div class="cardtop">
+              <h3>Contact Us</h3>
+              <span class="circle" aria-hidden="true"
+                ><svg
+                  class="icon go"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></span>
+            </div>
+            <p>Call, email or message us on WhatsApp for projects and support.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="footgrid">
+          <div>
+            <a class="brand" href="index.html"
+              ><img src="assets/mark.svg" alt="" width="50" height="37" /><span>SSTG <b>TECH</b></span></a
+            >
+            <p>Smart Services Tech Group</p>
+            <p class="location">
+              <svg
+                class="icon pin"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0"
+                /></svg
+              >Coimbatore, Tamil Nadu, India
+            </p>
+          </div>
+          <div>
+            <h3>Company</h3>
+            <a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About Us</a
+            ><a href="join-our-team.html">Join Our Team</a><a href="contact.html">Contact Us</a>
+          </div>
+          <div>
+            <h3>Services</h3>
+            <a href="services.html#website">Website Development</a
+            ><a href="services.html#android">Android App Development</a
+            ><a href="services.html#support">Technical Support</a>
+          </div>
+          <div>
+            <h3>Get in touch</h3>
+            <a href="tel:+918220732684">+91 82207 32684</a
+            ><a href="mailto:smartservicestechgroupsstg@gmail.com"
+              >smartservicestechgroupsstg<wbr />@gmail.com</a
+            ><a href="https://wa.me/918220732684"
+              >WhatsApp<svg
+                class="icon go"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                stroke="currentColor"
+                stroke-width="1.85"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="legal">
+          <span>© 2026 SSTG TECH. All rights reserved.</span
+          ><a href="client-privacy-policy.html">Client Privacy Policy</a
+          ><a href="team-privacy-policy.html">Team Privacy Policy</a>
         </div>
       </div>
-      <div class="hero__art" aria-hidden="true">
-        <img class="hero__mark" src="assets/img/logo-mark.png" alt="" width="562" height="407">
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="container footer__bottom" style="border-top:0">
-    <p>&copy; 2026 SSTG TECH. All rights reserved.</p>
-    <ul class="footer__legal">
-      <li><a href="client-privacy-policy.html">Client Privacy Policy</a></li>
-      <li><a href="team-privacy-policy.html">Team Privacy Policy</a></li>
-    </ul>
-  </div>
-</footer>
-
-<script src="assets/js/main.js"></script>
-</body>
+    </footer>
+    <script>
+      // With the web <base> in place, plain "#main" anchors would point at the home
+      // page. Keep this page's skip link and back-to-top link working instead.
+      if (location.protocol !== 'file:') {
+        document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+          link.addEventListener('click', function (event) {
+            var hash = link.getAttribute('href');
+            var target = document.getElementById(hash.slice(1));
+            if (!target) return;
+            event.preventDefault();
+            if (link.classList.contains('skip')) target.focus({ preventScroll: true });
+            target.scrollIntoView();
+            history.replaceState(null, '', location.pathname + location.search + hash);
+          });
+        });
+      }
+    </script>
+  </body>
 </html>
