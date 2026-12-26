@@ -12,6 +12,7 @@
      - optional CNAME file (for GitHub Pages custom domains)
 
    Usage:
+     node tools/set-domain.js https://sstg-tech.smartservicestechgroupsstg.workers.dev
      node tools/set-domain.js https://sstgtech.in
      node tools/set-domain.js www.sstgtech.in --cname
      node tools/set-domain.js https://user.github.io/sstg-tech
@@ -34,16 +35,16 @@ const ROOT = path.resolve(__dirname, "..");
    Clean URLs also work on GitHub Pages, Netlify and Cloudflare Pages. */
 const PAGES = [
   { file: "index.html", loc: "/", priority: "1.0" },
-  { file: "about.html", loc: "/about", priority: "0.7" },
   { file: "services.html", loc: "/services", priority: "0.8" },
+  { file: "about.html", loc: "/about", priority: "0.7" },
   { file: "contact.html", loc: "/contact", priority: "0.8" },
   { file: "join-our-team.html", loc: "/join-our-team", priority: "0.6" },
   { file: "client-privacy-policy.html", loc: "/client-privacy-policy", priority: "0.3" },
   { file: "team-privacy-policy.html", loc: "/team-privacy-policy", priority: "0.3" },
 ];
 
-const OG_IMAGE = "/assets/img/og-image.png";
-const LOGO = "/assets/img/logo-mark.png";
+const OG_IMAGE = "/assets/og-image.png";
+const LOGO = "/assets/mark.svg";
 const OG_ALT = "SSTG TECH — Your Vision. Our Technology.";
 
 /* --------------------------------------------------------------------------
@@ -57,6 +58,7 @@ function usage(message) {
       "Usage: node tools/set-domain.js <domain> [--cname] [--dry-run]",
       "",
       "Examples:",
+      "  node tools/set-domain.js https://sstg-tech.smartservicestechgroupsstg.workers.dev",
       "  node tools/set-domain.js https://sstgtech.in",
       "  node tools/set-domain.js www.sstgtech.in --cname",
       "  node tools/set-domain.js https://user.github.io/sstg-tech",
@@ -122,19 +124,23 @@ function updatePageHtml(html, pageUrl, imageUrl) {
   const eol = html.includes("\r\n") ? "\r\n" : "\n";
   let next = stripManaged(html);
 
-  const block = [
+  const tags = [
     '<link rel="canonical" href="' + escapeAttr(pageUrl.url) + '">',
     '<meta property="og:url" content="' + escapeAttr(pageUrl.url) + '">',
     '<meta property="og:image" content="' + escapeAttr(imageUrl) + '">',
     '<meta property="og:image:alt" content="' + escapeAttr(OG_ALT) + '">',
     '<meta name="twitter:image" content="' + escapeAttr(imageUrl) + '">',
-  ].join(eol);
+  ];
 
   // Prefer placing the block just before the first favicon link; else before </head>
-  const iconRe = /^[ \t]*<link rel="icon"/m;
-  if (iconRe.test(next)) {
-    next = next.replace(iconRe, block + eol + "$&");
+  const iconRe = /^([ \t]*)<link rel="icon"/m;
+  const iconMatch = next.match(iconRe);
+  if (iconMatch) {
+    const indent = iconMatch[1];
+    const block = tags.map((tag) => indent + tag).join(eol);
+    next = next.replace(iconRe, (match) => block + eol + match);
   } else if (next.includes("</head>")) {
+    const block = tags.map((tag) => "    " + tag).join(eol);
     next = next.replace("</head>", block + eol + "</head>");
   } else {
     throw new Error("could not find </head> in " + pageUrl.file);

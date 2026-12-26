@@ -1,7 +1,6 @@
 # Never upload these to the public website (Cloudflare Workers static assets).
 .git/
 .gitignore
-.dist/
 .wrangler/
 node_modules/
 tools/
